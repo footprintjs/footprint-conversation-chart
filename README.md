@@ -15,7 +15,9 @@ shapes it draws and its own reader.
 npm install footprint-conversation-chart footprintjs
 ```
 
-Node 22 or later. `footprintjs` (^14, which needs `foottrace` ^2.1 beside it) is a peer dependency; `footprint-story` comes with it.
+Use Node 22 or later. The host supplies `footprintjs`, and the chart includes `footprint-story`.
+The stable test uses FootPrintJS 14.0.0 with Foottrace 2.1.0. This branch also accepts
+the exact 15.0.0-rc.0 candidate with Foottrace 3.3.1 for compatibility testing.
 
 ## Example
 
