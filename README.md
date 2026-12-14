@@ -9,15 +9,19 @@ record says why each choice was made.
 footprintjs, so it cannot live in `footprint-story`, which stays dependency-free. The tool plugs in as a port: the
 shapes it draws and its own reader.
 
-## Install
+## Local use
+
+Use Node 22 or later. Run `npm ci` and `npm test` in this repository to
+exercise the locked FootPrintJS 14.0.0 and Foottrace 2.1.0 pair. The chart
+also accepts FootPrintJS 15 with Foottrace 3. CI runs the same scripted
+conversations on both pairs.
+
+To try the chart in a separate project, run `npm pack` here, then install the
+local archive alongside the engine and its reader in your project.
 
 ```bash
-npm install footprint-conversation-chart footprintjs
+npm install /path/to/footprint-conversation-chart-0.1.0.tgz footprintjs@^15 foottrace@^3.3.1
 ```
-
-Use Node 22 or later. The host supplies `footprintjs`, and the chart includes `footprint-story`.
-The stable test uses FootPrintJS 14.0.0 with Foottrace 2.1.0. This branch also accepts
-the exact 15.0.0-rc.0 candidate with Foottrace 3.3.1 for compatibility testing.
 
 ## Example
 
