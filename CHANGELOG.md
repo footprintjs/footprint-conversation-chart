@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Accept FootPrintJS 15 with Foottrace 3 and keep support for FootPrintJS 14.
+
 ## 0.1.0
 
 First release: the conversation-to-storyboard chart, moved out of StoryReel so StoryDeck and StoryReel share it.
