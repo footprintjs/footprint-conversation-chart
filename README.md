@@ -13,14 +13,14 @@ shapes it draws and its own reader.
 
 Use Node 22 or later. Run `npm ci` and `npm test` in this repository to
 exercise the locked FootPrintJS 14.0.0 and Foottrace 2.1.0 pair. The chart
-also accepts FootPrintJS 15 with Foottrace 3. CI runs the same scripted
-conversations on both pairs.
+also accepts FootPrintJS 15. CI runs the same scripted conversations with
+15.0.0 and Foottrace 3.3.1, and with 15.2.0 and Foottrace 4.0.0.
 
 To try the chart in a separate project, run `npm pack` here, then install the
 local archive alongside the engine and its reader in your project.
 
 ```bash
-npm install /path/to/footprint-conversation-chart-0.1.0.tgz footprintjs@^15 foottrace@^3.3.1
+npm install /path/to/footprint-conversation-chart-0.1.0.tgz footprintjs@15.2.0 foottrace@4.0.0
 ```
 
 ## Example
