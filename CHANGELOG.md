@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Test scripted conversations with FootPrintJS 15.2.0 and Foottrace 4.0.0 alongside the existing 14.x and 15.0.0 checks.
+
 - Accept FootPrintJS 15 with Foottrace 3 and keep support for FootPrintJS 14.
 
 ## 0.1.0

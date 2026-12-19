@@ -26,24 +26,30 @@ jobs:
       - run: npm test
       - run: npx --yes publint@0.3.25 --strict
       - run: npm pack --dry-run
-      - name: Exercise the same scripted conversations with FootPrintJS 15
+      - name: Exercise the same scripted conversations with FootPrintJS 15 and Foottrace 3 and 4
+        shell: bash
         run: |
-          trial=$(mktemp -d "$RUNNER_TEMP/chart-15.XXXXXX")
-          trap 'rm -rf -- "$trial"' EXIT
-          git archive HEAD | tar -x -C "$trial"
-          cd "$trial"
-          npm pkg set devDependencies.footprintjs=15.0.0 devDependencies.foottrace=3.3.1
-          npm update footprintjs foottrace --package-lock-only --ignore-scripts --strict-peer-deps
-          npm ci --ignore-scripts --strict-peer-deps
-          npm ls footprintjs foottrace --all
-          node --input-type=commonjs <<'NODE'
+          for pair in '15.0.0 3.3.1' '15.2.0 4.0.0'; do
+            (
+              read -r engine reader <<< "$pair"
+              trial=$(mktemp -d "$RUNNER_TEMP/chart-15.XXXXXX")
+              trap 'rm -rf -- "$trial"' EXIT
+              git archive HEAD | tar -x -C "$trial"
+              cd "$trial"
+              npm pkg set "devDependencies.footprintjs=$engine" "devDependencies.foottrace=$reader"
+              npm update footprintjs foottrace --package-lock-only --ignore-scripts --strict-peer-deps
+              npm ci --ignore-scripts --strict-peer-deps
+              npm ls footprintjs foottrace --all
+              ENGINE="$engine" READER="$reader" node --input-type=commonjs <<'NODE'
           const { packages } = require('./package-lock.json');
           const assert = require('node:assert/strict');
-          for (const [name, version] of [['footprintjs', '15.0.0'], ['foottrace', '3.3.1']]) {
+          for (const [name, version] of [['footprintjs', process.env.ENGINE], ['foottrace', process.env.READER]]) {
             const key = 'node_modules/' + name;
             assert.deepEqual(Object.keys(packages).filter(p => p === key || p.endsWith('/' + key)), [key]);
             assert.equal(packages[key].version, version);
             console.log(name, version, packages[key].integrity);
           }
           NODE
-          npm test
+              npm test
+            )
+          done
